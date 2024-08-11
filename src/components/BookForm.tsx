@@ -13,29 +13,30 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { DrawerClose } from "./ui/drawer"
+import { useContext } from "react"
+import { BooksContext } from "@/context/BookContext"
 
 const formSchema = z.object({
-  title: z.string().min(1, {
+  title: z.string().trim().min(1, {
     message: "Book title must be at least 1 character.",
   }),
-  totalPages: z.number().min(1, { message: "Total pages must be at least 1." }),
-  pagesRead: z.number()
+  totalPages: z.coerce.number().gte(1, { message: "Total pages must be at least 1." }),
+  pagesRead: z.coerce.number().gte(0, { message: "Pages read must be at least 0." }),
 })
 
 export function BookForm() {
-  
+  const { addBook } = useContext(BooksContext)
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: "",
-      totalPages: 0,
-      pagesRead: 0,
     },
   })
  
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values)
+    addBook(values)
   }
 
   return (
@@ -62,7 +63,7 @@ export function BookForm() {
             <FormItem>
               <FormLabel>Total number of pages</FormLabel>
               <FormControl>
-                <Input placeholder="690" {...field} />
+                <Input type="number" placeholder="690" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -70,12 +71,12 @@ export function BookForm() {
         />
         <FormField
           control={form.control}
-          name="totalPages"
+          name="pagesRead"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Pages read</FormLabel>
               <FormControl>
-                <Input placeholder="Go read" {...field} />
+                <Input type="number" placeholder="Go read" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
