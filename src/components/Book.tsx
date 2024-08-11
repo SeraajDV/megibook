@@ -19,7 +19,7 @@ export default function Book({ title, totalPages, pagesRead }: BookProps) {
       title.slice(0, 50 - 1) + '…' : title;
   }
   return (
-    <Card className="w-[300px] max-h-[150px] bg-purple-400 border-none flex flex-col justify-between">
+    <Card className="w-[300px] max-h-[150px] bg-purple-400 border-none flex flex-col">
       <CardHeader>
         <CardTitle className="text-base">{truncatedTitle()}</CardTitle>
       </CardHeader>
