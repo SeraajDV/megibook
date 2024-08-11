@@ -14,10 +14,14 @@ interface BookProps {
 
 export default function Book({ title, totalPages, pagesRead }: BookProps) {
   const progress = (pagesRead / totalPages) * 100
+  function truncatedTitle() {
+    return (title.length > 50) ?
+      title.slice(0, 50 - 1) + '…' : title;
+  }
   return (
-    <Card className="w-[300px] bg-purple-400 border-none flex flex-col justify-between">
+    <Card className="w-[300px] max-h-[150px] bg-purple-400 border-none flex flex-col justify-between">
       <CardHeader>
-        <CardTitle className="text-base">{title}</CardTitle>
+        <CardTitle className="text-base">{truncatedTitle()}</CardTitle>
       </CardHeader>
       <CardContent>
         <Progress value={progress} />
