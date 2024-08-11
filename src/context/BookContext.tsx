@@ -19,7 +19,7 @@ export interface IBooksContext {
 const defaultState = {
   books: [],
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  addBook: (book: Book) => {},
+  addBook: () => {},
 } as IBooksContext;
 
 export const BooksContext = createContext(defaultState);
