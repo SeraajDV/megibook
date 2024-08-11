@@ -8,9 +8,9 @@ export default function BookList() {
 
   console.log(books);
   return (
-    <div className="flex flex-wrap gap-3 justify-center">
+    <div className="flex flex-wrap gap-3 justify-center h-full">
       {books.length <= 0 ? (
-        <div>
+        <div className="flex flex-col justify-center">
           <p className="text-center text-purple-500">No books found</p>
           <NoBooks/>
         </div>
